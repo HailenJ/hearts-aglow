@@ -64,7 +64,7 @@
   .field {
     background:
       radial-gradient(60% 45% at 50% 0%, rgba(255, 77, 109, 0.38), transparent 70%),
-      radial-gradient(55% 40% at 85% 55%, rgba(255, 168, 120, 0.16), transparent 70%),
+      radial-gradient(40% 30% at 50% 40%, rgba(255, 168, 120, 0.12), transparent 70%),
       radial-gradient(70% 55% at 10% 100%, rgba(122, 47, 67, 0.55), transparent 70%),
       var(--void);
     animation: breathe 12s ease-in-out infinite;
@@ -130,15 +130,17 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     margin-bottom: 14px;
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
     transition: transform 0.4s var(--ease), border-color 0.4s;
   }
   /* The heart on Drift 6's cover beats at a resting 60 BPM. */
   .release::before {
     content: "";
     position: absolute;
-    inset: -1px;
+    inset: 0;
     border-radius: inherit;
-    box-shadow: 0 0 42px rgba(232, 130, 106, 0.35);
+    /* Light from the heart on the cover, inside the card, not a halo round it. */
+    background: radial-gradient(180px 150px at 70px 50%, rgba(232, 130, 106, 0.32), transparent 70%);
     animation: beat 1s ease-out infinite;
     pointer-events: none;
   }
@@ -148,6 +150,7 @@
     28% { opacity: 0.6; }
     38% { opacity: 0.85; }
   }
+  .release > * { position: relative; }
   .release .cover { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; }
   .eyebrow {
     font: 400 10px/1 var(--mono);
