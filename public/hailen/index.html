@@ -12,8 +12,11 @@
 <meta property="og:title" content="Hailen Jackson">
 <meta property="og:description" content="Ambient music. Every record is free to download.">
 <meta property="og:url" content="https://heartsaglow.io/hailen/">
-<meta property="og:image" content="https://f4.bcbits.com/img/a3819146014_10.jpg">
-<meta name="twitter:card" content="summary"> <!-- square cover; large_image would crop it to 2:1 -->
+<meta property="og:image" content="https://heartsaglow.io/hailen/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hailen Jackson, with the cover of Drift 6">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://f4.bcbits.com">
@@ -328,11 +331,11 @@
     <h1>Hailen Jackson</h1>
     <p class="tagline">Musician &amp; developer. Every record is free to download.</p>
     <p class="credits">
-      <span class="by">Featured by</span> <b>BBC Radio</b> <span class="dot">·</span> <b>Spotify’s Ambiente</b> <span class="dot">·</span> <b><a href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen-credits-bandcamp-daily">Bandcamp Daily</a></b>
+      <span class="by">Featured by</span> <b><a href="https://www.bbc.co.uk/programmes/m0005v2t" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-bbc">BBC Radio</a></b> <span class="dot">·</span> <b><a href="https://open.spotify.com/playlist/2aJk7OYPPeRbXTsCmCzzhT" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-nme">NME</a></b> <span class="dot">·</span> <b>Spotify’s Ambiente</b> <span class="dot">·</span> <b><a href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-bandcamp-daily">Bandcamp Daily</a></b>
     </p>
   </header>
 
-  <a class="release" href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen-featured-drift-6">
+  <a class="release" href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen/featured-drift-6">
     <span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_16.jpg" alt="Drift 6 cover" width="116" height="116" fetchpriority="high"></span>
     <div>
       <span class="eyebrow">Latest · 2024</span>
@@ -343,12 +346,19 @@
   </a>
 
   <ul class="links">
-    <li><a class="btn primary" href="https://hailenjackson.bandcamp.com/" target="_blank" rel="noopener" data-goatcounter-click="hailen-bandcamp"><svg class="i" aria-hidden="true"><use href="#i-bandcamp"/></svg>Bandcamp<span class="meta free">Free download</span></a></li>
-    <li><a class="btn" href="https://open.spotify.com/artist/4DW7EVuc3o9ce5QcN7ugeF" target="_blank" rel="noopener" data-goatcounter-click="hailen-spotify"><svg class="i" aria-hidden="true"><use href="#i-spotify"/></svg>Spotify<span class="meta" aria-hidden="true">↗</span></a></li>
-    <li><a class="btn" href="https://music.apple.com/us/artist/hailen-jackson/1312703220" target="_blank" rel="noopener" data-goatcounter-click="hailen-apple-music"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>Apple Music<span class="meta" aria-hidden="true">↗</span></a></li>
+    <li><a class="btn primary" href="https://hailenjackson.bandcamp.com/" target="_blank" rel="noopener" data-goatcounter-click="hailen/bandcamp"><svg class="i" aria-hidden="true"><use href="#i-bandcamp"/></svg>Bandcamp<span class="meta free">Free download</span></a></li>
+    <li id="spotify"><a class="btn" href="https://open.spotify.com/artist/4DW7EVuc3o9ce5QcN7ugeF" target="_blank" rel="noopener" data-goatcounter-click="hailen/spotify"><svg class="i" aria-hidden="true"><use href="#i-spotify"/></svg>Spotify<span class="meta" aria-hidden="true">↗</span></a></li>
+    <li id="apple"><a class="btn" href="https://music.apple.com/us/artist/hailen-jackson/1312703220" target="_blank" rel="noopener" data-goatcounter-click="hailen/apple-music"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>Apple Music<span class="meta" aria-hidden="true">↗</span></a></li>
   </ul>
+  <script>
+    // Apple devices (iPadOS reports as Mac) get Apple Music above Spotify.
+    if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) {
+      const apple = document.getElementById('apple')
+      apple.parentNode.insertBefore(apple, document.getElementById('spotify'))
+    }
+  </script>
 
-  <a class="quote" href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen-quote-bandcamp-daily">
+  <a class="quote" href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen/quote-bandcamp-daily">
     <figure style="margin:0">
       <blockquote>“Jackson’s soothing sounds feel more alien than ever, but his process has never been so personal.”</blockquote>
       <figcaption>Miles Bowe, <span>Bandcamp Daily ↗</span></figcaption>
@@ -358,31 +368,31 @@
   <section aria-labelledby="disco">
     <h2 class="section-label" id="disco"><span>Discography</span><span>10 records · all free</span></h2>
     <ul class="strip">
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-6"><span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 6</span><span class="y">2024</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-5" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-5"><span class="cover"><img src="https://f4.bcbits.com/img/a3423859940_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 5</span><span class="y">2022</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/coda" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-coda"><span class="cover"><img src="https://f4.bcbits.com/img/a3405404133_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Coda</span><span class="y">2021</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/the-secrets-we-keep" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-the-secrets-we-keep"><span class="cover"><img src="https://f4.bcbits.com/img/a4145378259_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">The Secrets We Keep</span><span class="y">2021</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-4" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-4"><span class="cover"><img src="https://f4.bcbits.com/img/a0800919021_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 4</span><span class="y">2021</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-3" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-3"><span class="cover"><img src="https://f4.bcbits.com/img/a3086208354_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 3</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/exalt" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-exalt"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/8c50685cac476b2fdd1452aa250d662f4e8b9da2-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Exalt</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-2" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-2"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/759c25142f4961610d1ed17a32b0973e6c2273bd-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 2</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift"><span class="cover"><img src="https://f4.bcbits.com/img/a3393213433_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/rebuild" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-rebuild"><span class="cover"><img src="https://f4.bcbits.com/img/a1518516741_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Rebuild</span><span class="y">2019</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-6"><span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 6</span><span class="y">2024</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-5" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-5"><span class="cover"><img src="https://f4.bcbits.com/img/a3423859940_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 5</span><span class="y">2022</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/coda" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-coda"><span class="cover"><img src="https://f4.bcbits.com/img/a3405404133_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Coda</span><span class="y">2021</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/the-secrets-we-keep" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-the-secrets-we-keep"><span class="cover"><img src="https://f4.bcbits.com/img/a4145378259_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">The Secrets We Keep</span><span class="y">2021</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-4" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-4"><span class="cover"><img src="https://f4.bcbits.com/img/a0800919021_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 4</span><span class="y">2021</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-3" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-3"><span class="cover"><img src="https://f4.bcbits.com/img/a3086208354_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 3</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/exalt" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-exalt"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/8c50685cac476b2fdd1452aa250d662f4e8b9da2-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Exalt</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-2" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-2"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/759c25142f4961610d1ed17a32b0973e6c2273bd-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 2</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift"><span class="cover"><img src="https://f4.bcbits.com/img/a3393213433_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/rebuild" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-rebuild"><span class="cover"><img src="https://f4.bcbits.com/img/a1518516741_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Rebuild</span><span class="y">2019</span></a></li>
     </ul>
   </section>
 
   <ul class="socials">
-    <li><a href="https://www.instagram.com/hailenjackson" target="_blank" rel="noopener" aria-label="Instagram" data-goatcounter-click="hailen-instagram"><svg class="i" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-    <li><a href="https://www.tiktok.com/@hailenjackson" target="_blank" rel="noopener" aria-label="TikTok" data-goatcounter-click="hailen-tiktok"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
-    <li><a href="https://bsky.app/profile/hailen.info" target="_blank" rel="noopener" aria-label="Bluesky" data-goatcounter-click="hailen-bluesky"><svg class="i" aria-hidden="true"><use href="#i-bluesky"/></svg></a></li>
-    <li><a href="https://x.com/hailenjackson" target="_blank" rel="noopener" aria-label="X" data-goatcounter-click="hailen-x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+    <li><a href="https://www.instagram.com/hailenjackson" target="_blank" rel="noopener" aria-label="Instagram" data-goatcounter-click="hailen/instagram"><svg class="i" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/@hailenjackson" target="_blank" rel="noopener" aria-label="TikTok" data-goatcounter-click="hailen/tiktok"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+    <li><a href="https://bsky.app/profile/hailen.info" target="_blank" rel="noopener" aria-label="Bluesky" data-goatcounter-click="hailen/bluesky"><svg class="i" aria-hidden="true"><use href="#i-bluesky"/></svg></a></li>
+    <li><a href="https://x.com/hailenjackson" target="_blank" rel="noopener" aria-label="X" data-goatcounter-click="hailen/x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></a></li>
   </ul>
 
-  <p class="contact">Licensing &amp; collaboration<br><a href="mailto:hailen@heartsaglow.io" data-goatcounter-click="hailen-email">hailen@heartsaglow.io</a></p>
+  <p class="contact">Licensing &amp; collaboration<br><a href="mailto:hailen@heartsaglow.io" data-goatcounter-click="hailen/email">hailen@heartsaglow.io</a></p>
 
   <footer class="foot">
-    <button class="share" type="button" data-goatcounter-click="hailen-share">Share</button>
-    <a href="https://heartsaglow.io/" data-goatcounter-click="hailen-hearts-aglow">Hearts Aglow ↗</a>
+    <button class="share" type="button" data-goatcounter-click="hailen/share">Share</button>
+    <a href="https://heartsaglow.io/" data-goatcounter-click="hailen/hearts-aglow">Hearts Aglow ↗</a>
   </footer>
 </main>
 

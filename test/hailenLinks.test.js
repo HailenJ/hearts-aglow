@@ -17,6 +17,8 @@ const REQUIRED = [
   'https://x.com/hailenjackson',
   'https://daily.bandcamp.com/features/hailen-jackson-drift-interview',
   'mailto:hailen@heartsaglow.io',
+  'https://www.bbc.co.uk/programmes/m0005v2t',
+  'https://open.spotify.com/playlist/2aJk7OYPPeRbXTsCmCzzhT',
 ]
 
 test('every required link is on the page', () => {
@@ -27,10 +29,10 @@ test('the discography strip has every release', () => {
   for (const r of musicReleases) assert.ok(page.includes(`href="${r.url}"`), `missing ${r.title}`)
 })
 
-test('every outbound link is counted', () => {
+test('every outbound link is counted as hailen/<name>, which the stats dashboard groups', () => {
   const anchors = page.match(/<a\b[^>]*href="(https?:|mailto:)[^>]*>/g) ?? []
   assert.ok(anchors.length > 0)
-  for (const a of anchors) assert.match(a, /data-goatcounter-click="/, a)
+  for (const a of anchors) assert.match(a, /data-goatcounter-click="hailen\/[a-z0-9-]+"/, a)
 })
 
 test('motion stops for reduced-motion users', () => {
@@ -39,7 +41,13 @@ test('motion stops for reduced-motion users', () => {
 
 test('it previews well when shared', () => {
   assert.match(page, /<title>Hailen Jackson<\/title>/)
-  assert.match(page, /property="og:image"/)
+  assert.match(page, /property="og:image" content="https:\/\/heartsaglow\.io\/hailen\/og\.jpg"/)
+  assert.match(page, /name="twitter:card" content="summary_large_image"/)
+  const og = readFileSync(new URL('../public/hailen/og.jpg', import.meta.url))
+  assert.ok(og.length < 150_000, `og.jpg is ${og.length} bytes`)
+  // JPEG SOF0/SOF2 marker carries height then width.
+  const i = og.findIndex((b, j) => b === 0xff && (og[j + 1] === 0xc0 || og[j + 1] === 0xc2))
+  assert.deepEqual([og.readUInt16BE(i + 7), og.readUInt16BE(i + 5)], [1200, 630])
 })
 
 test('every image reserves its space, so a failed cover cannot collapse the layout', () => {
@@ -102,4 +110,27 @@ test('with neither share sheet nor clipboard, the link is shown to copy by hand'
 test('decorative icons and arrows are hidden from screen readers', () => {
   for (const svg of page.match(/<svg class="i">/g) ?? []) assert.fail(`icon without aria-hidden: ${svg}`)
   assert.doesNotMatch(page, /<span class="meta">↗<\/span>/)
+})
+
+// Apple devices get Apple Music above Spotify; everyone else keeps Spotify first.
+const orderScript = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('insertBefore'))
+
+function orderFor(userAgent) {
+  const calls = []
+  const spotify = { id: 'spotify' }
+  const apple = { id: 'apple', parentNode: { insertBefore: (a, b) => calls.push([a.id, b.id]) } }
+  runInNewContext(orderScript, { navigator: { userAgent }, document: { getElementById: (id) => ({ spotify, apple })[id] } })
+  return calls
+}
+
+test('iPhone, iPad and Mac visitors see Apple Music before Spotify', () => {
+  for (const ua of ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)']) {
+    assert.deepEqual(orderFor(ua), [['apple', 'spotify']], ua)
+  }
+})
+
+test('Android and Windows visitors keep Spotify first', () => {
+  for (const ua of ['Mozilla/5.0 (Linux; Android 15; Pixel 9) Instagram 350.0', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)']) {
+    assert.deepEqual(orderFor(ua), [], ua)
+  }
 })
