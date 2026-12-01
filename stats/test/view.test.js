@@ -89,6 +89,7 @@ test('the funnel joins GoatCounter look-inside and out/store.steampowered.com wi
   ])
   assert.deepEqual(v.site.outbound, [{ to: 'store.steampowered.com', value: 100 }, { to: 'bandcamp.com', value: 40 }])
   assert.deepEqual(v.site.actions.find((a) => a.action === 'play'), { action: 'play', value: 35 })
+  assert.deepEqual(v.site.hailen, [])
   assert.equal(v.game.conversion.value, 20 / 170)
   assert.deepEqual(v.social.platforms.find((p) => p.platform === 'bluesky').clicks, 9)
   assert.equal(v.social.platforms.find((p) => p.platform === 'youtube').clicks, 0)
@@ -251,4 +252,21 @@ test('the weekly series ends at the last full week; the partial week is left out
   const v = await buildView(db, { now, env: {} })
   assert.deepEqual(v.overview.weekly, [{ week: '2026-11-02', value: 10 }])
   assert.deepEqual(v.news.weekly, [{ week: '2026-11-02', value: 5 }])
+})
+
+test('hailen.info taps list each link, most tapped first', async () => {
+  const db = openTestDb()
+  await upsertReadings(db, [
+    r('goatcounter', 'event', '2026-11-08', 4, 'hailen/spotify'),
+    r('goatcounter', 'event', '2026-11-09', 3, 'hailen/spotify'),
+    r('goatcounter', 'event', '2026-11-09', 12, 'hailen/bandcamp'),
+    r('goatcounter', 'event', '2026-11-09', 2, 'hailen/apple-music'),
+    r('goatcounter', 'event', '2026-11-09', 30, 'play/drift-6'),
+  ])
+  const v = await buildView(db, { now, env: {} })
+  assert.deepEqual(v.site.hailen, [
+    { link: 'bandcamp', value: 12 },
+    { link: 'spotify', value: 7 },
+    { link: 'apple-music', value: 2 },
+  ])
 })

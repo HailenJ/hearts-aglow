@@ -261,7 +261,8 @@ function site(v) {
       <div class="pane chart">${head('Outbound clicks')}${list(['To', 'Clicks'], s.outbound.map((o) => [o.to, o.value]))}</div>
       <div class="pane chart">${head('Referrers')}${list(['From', 'Visits'], s.referrers.map((r) => [r.host || 'direct', r.value]))}</div>
       <div class="pane chart">${head('On the site')}${list(['Action', 'Count'], s.actions.map((a) => [a.action, a.value]))}</div>
-    </div>`
+    </div>
+    <div class="pane chart">${head('hailen.info taps · 30 days', 'GoatCounter')}${list(['Link', 'Taps'], s.hailen.map((h) => [h.link, h.value]))}</div>`
 }
 
 function log(v) {

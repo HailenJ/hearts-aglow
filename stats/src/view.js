@@ -31,7 +31,8 @@ import { json } from './manual.js'
  *   news:{subscribers:Tile, clickRate:Tile, openRate:Tile, weekly:Week[],
  *         sends:{id:string, title:string|null, url:string|null, date:string|null, clickRate:number|null, unsubscribes:number|null}[]},
  *   site:{funnel:{step:string, value:number|null, rate:number|null}[], visits:Point[],
- *         outbound:{to:string, value:number}[], referrers:{host:string, value:number}[], actions:{action:string, value:number}[]},
+ *         outbound:{to:string, value:number}[], referrers:{host:string, value:number}[], actions:{action:string, value:number}[],
+ *         hailen:{link:string, value:number}[]},
  *   earnings:{total:Object<string,number>, bySource:Object<string,Object<string,number>>, stale:boolean}  // cents per currency
  * }} View
  */
@@ -261,6 +262,8 @@ async function siteTab(c) {
     visits,
     outbound: evs.filter((e) => e.dim.startsWith('out/')).map((e) => ({ to: e.dim.slice(4), value: e.value })),
     referrers: referrers.map((r) => ({ host: r.dim, value: r.value })),
+    // The hailen.info link page's taps (data-goatcounter-click="hailen/<link>"); dims is already sorted.
+    hailen: evs.filter((e) => e.dim.startsWith('hailen/')).map((e) => ({ link: e.dim.slice(7), value: e.value })),
     actions: Object.entries(actions).map(([action, value]) => ({ action, value })).sort((a, b) => b.value - a.value),
   }
 }
