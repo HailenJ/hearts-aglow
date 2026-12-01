@@ -47,6 +47,9 @@
   body {
     margin: 0;
     min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* else the strip's width widens the page */
+    align-items: center; /* tall desktop screens: sit mid-field, not top-heavy */
     background: var(--void);
     color: var(--text);
     font: 300 16px/1.55 var(--body);
@@ -108,16 +111,17 @@
     text-transform: uppercase;
     color: var(--faint);
   }
+  .credits .by { display: block; }
   .credits b { font-weight: 400; color: var(--dim); white-space: nowrap; }
   .credits a { color: var(--peach); border-bottom: 1px solid rgba(255, 168, 120, 0.35); }
-  .credits .dot { opacity: 0.5; margin: 0 0.4em; }
+  .credits .dot { opacity: 0.5; }
 
   /* Featured release */
   .release {
     position: relative;
     display: grid;
-    grid-template-columns: 116px 1fr;
-    gap: 16px;
+    grid-template-columns: clamp(84px, 26vw, 116px) 1fr;
+    gap: clamp(12px, 4vw, 16px);
     align-items: center;
     padding: 14px;
     border: 1px solid rgba(232, 130, 106, 0.35);
@@ -144,7 +148,7 @@
     28% { opacity: 0.6; }
     38% { opacity: 0.85; }
   }
-  .release .cover { width: 116px; height: 116px; border-radius: 10px; }
+  .release .cover { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; }
   .eyebrow {
     font: 400 10px/1 var(--mono);
     letter-spacing: 0.16em;
@@ -185,12 +189,14 @@
   .btn svg { width: 20px; height: 20px; flex: none; color: var(--peach); }
   .btn .meta {
     margin-left: auto;
-    font: 400 10px/1 var(--mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font: 400 14px/1 var(--mono);
     color: var(--faint);
+    white-space: nowrap;
   }
   .btn .meta.free {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--void);
     background: var(--peach);
     padding: 6px 8px;
@@ -209,6 +215,8 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
     margin: 0 0 12px;
     font: 400 10px/1 var(--mono);
     letter-spacing: 0.16em;
@@ -307,7 +315,7 @@
     <h1>Hailen Jackson</h1>
     <p class="tagline">Musician &amp; developer. Every record is free to download.</p>
     <p class="credits">
-      Featured by <b>BBC Radio</b><span class="dot">·</span><b>Spotify’s Ambiente</b><span class="dot">·</span><b><a href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen-credits-bandcamp-daily">Bandcamp Daily</a></b>
+      <span class="by">Featured by</span> <b>BBC Radio</b> <span class="dot">·</span> <b>Spotify’s Ambiente</b> <span class="dot">·</span> <b><a href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen-credits-bandcamp-daily">Bandcamp Daily</a></b>
     </p>
   </header>
 
