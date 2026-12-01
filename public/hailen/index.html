@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hailen Jackson</title>
+<meta name="description" content="Ambient music by Hailen Jackson. Every record is free to download. Featured by BBC Radio, Spotify's Ambiente and Bandcamp Daily.">
+<meta name="theme-color" content="#08070b">
+<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://heartsaglow.io/hailen/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hailen Jackson">
+<meta property="og:description" content="Ambient music. Every record is free to download.">
+<meta property="og:url" content="https://heartsaglow.io/hailen/">
+<meta property="og:image" content="https://f4.bcbits.com/img/a3819146014_10.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://f4.bcbits.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,200..600&family=Archivo:ital,wght@0,300..600;1,300..400&family=Martian+Mono:wght@300..500&display=swap" rel="stylesheet">
+<style>
+  /* Standalone on purpose: this is what hailen.info forwards to, opened from
+     bio links inside Instagram/TikTok's in-app browsers. The main site needs
+     its boot and WebGL before it shows anything; this needs neither.
+     Colours mirror src/styles/globals.css; links are guarded by
+     test/hailenLinks.test.js. */
+  :root {
+    color-scheme: dark;
+    --void: #08070b;
+    --rose: #ff4d6d;
+    --peach: #ffa878;
+    --deep: #7a2f43;
+    --coral: #e8826a; /* Drift 6's cover figure — change with the featured record */
+    --signal: #dff4ff;
+    --text: rgba(255, 255, 255, 0.95);
+    --dim: rgba(255, 255, 255, 0.8);
+    --faint: rgba(255, 255, 255, 0.66);
+    --line: rgba(255, 255, 255, 0.12);
+    --glass: rgba(20, 14, 20, 0.5);
+    --display: 'Anybody', system-ui, sans-serif;
+    --body: 'Archivo', system-ui, sans-serif;
+    --mono: 'Martian Mono', ui-monospace, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--void);
+    color: var(--text);
+    font: 300 16px/1.55 var(--body);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 6px; }
+
+  /* The ground: a Turrell field in three gradients, breathing slowly. */
+  .field, .grain { position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+  .field {
+    background:
+      radial-gradient(60% 45% at 50% 0%, rgba(255, 77, 109, 0.38), transparent 70%),
+      radial-gradient(55% 40% at 85% 55%, rgba(255, 168, 120, 0.16), transparent 70%),
+      radial-gradient(70% 55% at 10% 100%, rgba(122, 47, 67, 0.55), transparent 70%),
+      var(--void);
+    animation: breathe 12s ease-in-out infinite;
+  }
+  .grain {
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+
+  main {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: max(56px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
+  }
+  main > * { animation: rise 0.9s var(--ease) both; }
+  main > :nth-child(2) { animation-delay: 0.06s; }
+  main > :nth-child(3) { animation-delay: 0.12s; }
+  main > :nth-child(4) { animation-delay: 0.18s; }
+  main > :nth-child(5) { animation-delay: 0.24s; }
+  main > :nth-child(n+6) { animation-delay: 0.3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+  /* Header */
+  header { text-align: center; margin-bottom: 32px; }
+  h1 {
+    margin: 0;
+    font: 300 clamp(30px, 9vw, 40px)/1 var(--display);
+    font-stretch: 140%;
+    letter-spacing: 0.16em;
+    margin-right: -0.16em; /* letter-spacing trails; keep it optically centred */
+    text-transform: uppercase;
+  }
+  .tagline { margin: 14px 0 0; color: var(--dim); font-size: 15px; }
+  .credits {
+    margin: 18px auto 0;
+    font: 400 10px/1.9 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .credits b { font-weight: 400; color: var(--dim); white-space: nowrap; }
+  .credits a { color: var(--peach); border-bottom: 1px solid rgba(255, 168, 120, 0.35); }
+  .credits .dot { opacity: 0.5; margin: 0 0.4em; }
+
+  /* Featured release */
+  .release {
+    position: relative;
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 14px;
+    border: 1px solid rgba(232, 130, 106, 0.35);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(232, 130, 106, 0.14), rgba(20, 14, 20, 0.55) 60%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    margin-bottom: 14px;
+    transition: transform 0.4s var(--ease), border-color 0.4s;
+  }
+  /* The heart on Drift 6's cover beats at a resting 60 BPM. */
+  .release::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: 0 0 42px rgba(232, 130, 106, 0.35);
+    animation: beat 1s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes beat {
+    0%, 60%, 100% { opacity: 0.45; }
+    12% { opacity: 1; }
+    28% { opacity: 0.6; }
+    38% { opacity: 0.85; }
+  }
+  .release .cover { width: 116px; height: 116px; border-radius: 10px; }
+  .eyebrow {
+    font: 400 10px/1 var(--mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--coral);
+  }
+  .release h2 { margin: 8px 0 6px; font: 400 22px/1.1 var(--display); font-stretch: 120%; letter-spacing: 0.02em; }
+  .release p { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: var(--dim); }
+  .release .go { font-size: 13px; font-weight: 500; color: var(--peach); }
+  .release .go span { display: inline-block; transition: transform 0.3s var(--ease); }
+
+  /* Cover tiles: a dark plate so a failed image keeps its shape. */
+  .cover {
+    display: block;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1d141b, #120d12);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; color: transparent; }
+
+  /* Link buttons */
+  .links { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-size: 16px;
+    font-weight: 400;
+    transition: transform 0.25s var(--ease), border-color 0.25s, background-color 0.25s;
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; color: var(--peach); }
+  .btn .meta {
+    margin-left: auto;
+    font: 400 10px/1 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .btn .meta.free {
+    color: var(--void);
+    background: var(--peach);
+    padding: 6px 8px;
+    border-radius: 999px;
+  }
+  .btn.primary { border-color: rgba(255, 168, 120, 0.4); }
+
+  /* Quote */
+  .quote { display: block; margin: 0 0 32px; padding: 4px 4px 4px 18px; border-left: 2px solid var(--rose); }
+  .quote blockquote { margin: 0; font: italic 300 18px/1.45 var(--body); color: var(--text); }
+  .quote figcaption { margin-top: 10px; font: 400 10px/1.6 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+  .quote figcaption span { color: var(--peach); }
+
+  /* Discography strip */
+  .section-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 12px;
+    font: 400 10px/1 var(--mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .strip {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    margin: 0 -20px 32px;
+    padding: 4px 20px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent);
+            mask: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent);
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip li { flex: none; width: 112px; scroll-snap-align: start; }
+  .strip a { display: block; }
+  .strip .cover { width: 112px; height: 112px; border-radius: 8px; transition: transform 0.3s var(--ease); }
+  .strip .t { display: block; margin-top: 8px; font-size: 13px; line-height: 1.3; color: var(--dim); }
+  .strip .y { display: block; font: 400 10px/1.6 var(--mono); color: var(--faint); }
+
+  /* Socials */
+  .socials { list-style: none; display: flex; justify-content: center; gap: 12px; margin: 0 0 28px; padding: 0; }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--glass);
+    color: var(--dim);
+    transition: transform 0.25s var(--ease), color 0.25s, border-color 0.25s;
+  }
+  .socials svg { width: 20px; height: 20px; }
+
+  .contact { text-align: center; margin: 0 0 24px; font-size: 14px; color: var(--faint); }
+  .contact a { display: inline-block; margin-top: 4px; color: var(--text); border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+
+  .foot { display: flex; justify-content: center; align-items: center; gap: 18px; font: 400 10px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+  .share {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--text);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+  .foot a { padding: 10px 0; }
+
+  svg.i { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Press feedback everywhere; hover only where there is a real pointer. */
+  .btn:active, .release:active, .socials a:active, .share:active { transform: scale(0.98); }
+  @media (hover: hover) {
+    .btn:hover { border-color: rgba(255, 168, 120, 0.5); background-color: rgba(40, 24, 30, 0.6); transform: translateY(-1px); }
+    .release:hover { border-color: rgba(232, 130, 106, 0.6); }
+    .release:hover .go span { transform: translateX(4px); }
+    .strip a:hover .cover { transform: translateY(-3px); }
+    .socials a:hover { color: var(--peach); border-color: rgba(255, 168, 120, 0.5); transform: translateY(-2px); }
+    .share:hover { border-color: rgba(255, 255, 255, 0.35); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+<!-- GoatCounter: no cookies, no banner. -->
+<script data-goatcounter="https://heartsaglow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="field" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bandcamp" viewBox="0 0 24 24"><path d="M7 7h15l-5 10H2z"/></symbol>
+  <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1 7.5-.6 10.5 1M7.6 12.6c3-.8 6-.4 8.4.9M8.3 15.5c2.3-.5 4.5-.2 6.3.7"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 4v10.5a3 3 0 1 1-3-3"/><path d="M14 4c0 2.5 2 4.5 4.5 4.5"/></symbol>
+  <symbol id="i-bluesky" viewBox="0 0 24 24"><path d="M6 5c2 1 4 3 6 6 2-3 4-5 6-6"/><path d="M6 5c-1.5 4-1 8 1 11 2-1 3.5-2 5-5"/><path d="M18 5c1.5 4 1 8-1 11-2-1-3.5-2-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+</svg>
+
+<main>
+  <header>
+    <h1>Hailen Jackson</h1>
+    <p class="tagline">Musician &amp; developer. Every record is free to download.</p>
+    <p class="credits">
+      Featured by <b>BBC Radio</b><span class="dot">·</span><b>Spotify’s Ambiente</b><span class="dot">·</span><b><a href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen-credits-bandcamp-daily">Bandcamp Daily</a></b>
+    </p>
+  </header>
+
+  <a class="release" href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen-featured-drift-6">
+    <span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_16.jpg" alt="Drift 6 cover" width="116" height="116" fetchpriority="high"></span>
+    <span>
+      <span class="eyebrow">Latest · 2024</span>
+      <h2>Drift 6</h2>
+      <p>Drift is an ongoing ambient series. Drift 4 was played by houseplants; Drift 6 by human biofeedback.</p>
+      <span class="go">Listen on Bandcamp <span>→</span></span>
+    </span>
+  </a>
+
+  <ul class="links">
+    <li><a class="btn primary" href="https://hailenjackson.bandcamp.com/" target="_blank" rel="noopener" data-goatcounter-click="hailen-bandcamp"><svg class="i"><use href="#i-bandcamp"/></svg>Bandcamp<span class="meta free">Free download</span></a></li>
+    <li><a class="btn" href="https://open.spotify.com/artist/4DW7EVuc3o9ce5QcN7ugeF" target="_blank" rel="noopener" data-goatcounter-click="hailen-spotify"><svg class="i"><use href="#i-spotify"/></svg>Spotify<span class="meta">↗</span></a></li>
+    <li><a class="btn" href="https://music.apple.com/us/artist/hailen-jackson/1312703220" target="_blank" rel="noopener" data-goatcounter-click="hailen-apple-music"><svg class="i"><use href="#i-apple"/></svg>Apple Music<span class="meta">↗</span></a></li>
+  </ul>
+
+  <a class="quote" href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen-quote-bandcamp-daily">
+    <figure style="margin:0">
+      <blockquote>“Jackson’s soothing sounds feel more alien than ever, but his process has never been so personal.”</blockquote>
+      <figcaption>Miles Bowe, <span>Bandcamp Daily ↗</span></figcaption>
+    </figure>
+  </a>
+
+  <section aria-labelledby="disco">
+    <h2 class="section-label" id="disco"><span>Discography</span><span>10 records · all free</span></h2>
+    <ul class="strip">
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-6"><span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 6</span><span class="y">2024</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-5" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-5"><span class="cover"><img src="https://f4.bcbits.com/img/a3423859940_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 5</span><span class="y">2022</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/coda" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-coda"><span class="cover"><img src="https://f4.bcbits.com/img/a3405404133_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Coda</span><span class="y">2021</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/the-secrets-we-keep" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-the-secrets-we-keep"><span class="cover"><img src="https://f4.bcbits.com/img/a4145378259_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">The Secrets We Keep</span><span class="y">2021</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-4" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-4"><span class="cover"><img src="https://f4.bcbits.com/img/a0800919021_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 4</span><span class="y">2021</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-3" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-3"><span class="cover"><img src="https://f4.bcbits.com/img/a3086208354_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 3</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/exalt" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-exalt"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/8c50685cac476b2fdd1452aa250d662f4e8b9da2-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Exalt</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-2" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift-2"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/759c25142f4961610d1ed17a32b0973e6c2273bd-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 2</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-drift"><span class="cover"><img src="https://f4.bcbits.com/img/a3393213433_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift</span><span class="y">2020</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/rebuild" target="_blank" rel="noopener" data-goatcounter-click="hailen-album-rebuild"><span class="cover"><img src="https://f4.bcbits.com/img/a1518516741_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Rebuild</span><span class="y">2019</span></a></li>
+    </ul>
+  </section>
+
+  <ul class="socials">
+    <li><a href="https://www.instagram.com/hailenjackson" target="_blank" rel="noopener" aria-label="Instagram" data-goatcounter-click="hailen-instagram"><svg class="i"><use href="#i-instagram"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/@hailenjackson" target="_blank" rel="noopener" aria-label="TikTok" data-goatcounter-click="hailen-tiktok"><svg class="i"><use href="#i-tiktok"/></svg></a></li>
+    <li><a href="https://bsky.app/profile/hailen.info" target="_blank" rel="noopener" aria-label="Bluesky" data-goatcounter-click="hailen-bluesky"><svg class="i"><use href="#i-bluesky"/></svg></a></li>
+    <li><a href="https://x.com/hailenjackson" target="_blank" rel="noopener" aria-label="X" data-goatcounter-click="hailen-x"><svg class="i"><use href="#i-x"/></svg></a></li>
+  </ul>
+
+  <p class="contact">Licensing &amp; collaboration<br><a href="mailto:hailen@heartsaglow.io" data-goatcounter-click="hailen-email">hailen@heartsaglow.io</a></p>
+
+  <footer class="foot">
+    <button class="share" type="button" data-goatcounter-click="hailen-share">Share</button>
+    <a href="https://heartsaglow.io/" data-goatcounter-click="hailen-hearts-aglow">Hearts Aglow ↗</a>
+  </footer>
+</main>
+
+<script>
+  // Native share sheet where there is one; otherwise copy the link. Instagram's
+  // Android webview has neither reliably, so every path fails quietly.
+  const btn = document.querySelector('.share')
+  btn.addEventListener('click', async () => {
+    const url = 'https://hailen.info'
+    try {
+      if (navigator.share) return await navigator.share({ title: 'Hailen Jackson', url })
+      await navigator.clipboard.writeText(url)
+      btn.textContent = 'Link copied'
+      setTimeout(() => { btn.textContent = 'Share' }, 2000)
+    } catch {}
+  })
+</script>
+</body>
+</html>
