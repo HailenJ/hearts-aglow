@@ -41,3 +41,17 @@ test('it previews well when shared', () => {
   assert.match(page, /<title>Hailen Jackson<\/title>/)
   assert.match(page, /property="og:image"/)
 })
+
+test('every image reserves its space, so a failed cover cannot collapse the layout', () => {
+  const imgs = page.match(/<img\b[^>]*>/g) ?? []
+  assert.equal(imgs.length, 11)
+  for (const img of imgs) {
+    assert.match(img, /\bwidth="\d+"/, img)
+    assert.match(img, /\bheight="\d+"/, img)
+    assert.match(img, /\balt="/, img)
+  }
+})
+
+test('no block content inside a phrasing <span>', () => {
+  assert.doesNotMatch(page, /<span>\s*<span class="eyebrow">/)
+})

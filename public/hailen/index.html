@@ -13,7 +13,7 @@
 <meta property="og:description" content="Ambient music. Every record is free to download.">
 <meta property="og:url" content="https://heartsaglow.io/hailen/">
 <meta property="og:image" content="https://f4.bcbits.com/img/a3819146014_10.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary"> <!-- square cover; large_image would crop it to 2:1 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://f4.bcbits.com">
@@ -297,6 +297,11 @@
     *, *::before { animation: none !important; transition: none !important; }
   }
 </style>
+<script>
+  // In the head so it is listening before any cover can fail: a broken cover
+  // leaves its dark plate, not a broken-image icon.
+  addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden' }, true)
+</script>
 <!-- GoatCounter: no cookies, no banner. -->
 <script data-goatcounter="https://heartsaglow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -325,12 +330,12 @@
 
   <a class="release" href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen-featured-drift-6">
     <span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_16.jpg" alt="Drift 6 cover" width="116" height="116" fetchpriority="high"></span>
-    <span>
+    <div>
       <span class="eyebrow">Latest · 2024</span>
       <h2>Drift 6</h2>
       <p>Drift is an ongoing ambient series. Drift 4 was played by houseplants; Drift 6 by human biofeedback.</p>
       <span class="go">Listen on Bandcamp <span>→</span></span>
-    </span>
+    </div>
   </a>
 
   <ul class="links">
