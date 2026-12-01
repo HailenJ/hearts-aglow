@@ -343,9 +343,9 @@
   </a>
 
   <ul class="links">
-    <li><a class="btn primary" href="https://hailenjackson.bandcamp.com/" target="_blank" rel="noopener" data-goatcounter-click="hailen-bandcamp"><svg class="i"><use href="#i-bandcamp"/></svg>Bandcamp<span class="meta free">Free download</span></a></li>
-    <li><a class="btn" href="https://open.spotify.com/artist/4DW7EVuc3o9ce5QcN7ugeF" target="_blank" rel="noopener" data-goatcounter-click="hailen-spotify"><svg class="i"><use href="#i-spotify"/></svg>Spotify<span class="meta">↗</span></a></li>
-    <li><a class="btn" href="https://music.apple.com/us/artist/hailen-jackson/1312703220" target="_blank" rel="noopener" data-goatcounter-click="hailen-apple-music"><svg class="i"><use href="#i-apple"/></svg>Apple Music<span class="meta">↗</span></a></li>
+    <li><a class="btn primary" href="https://hailenjackson.bandcamp.com/" target="_blank" rel="noopener" data-goatcounter-click="hailen-bandcamp"><svg class="i" aria-hidden="true"><use href="#i-bandcamp"/></svg>Bandcamp<span class="meta free">Free download</span></a></li>
+    <li><a class="btn" href="https://open.spotify.com/artist/4DW7EVuc3o9ce5QcN7ugeF" target="_blank" rel="noopener" data-goatcounter-click="hailen-spotify"><svg class="i" aria-hidden="true"><use href="#i-spotify"/></svg>Spotify<span class="meta" aria-hidden="true">↗</span></a></li>
+    <li><a class="btn" href="https://music.apple.com/us/artist/hailen-jackson/1312703220" target="_blank" rel="noopener" data-goatcounter-click="hailen-apple-music"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>Apple Music<span class="meta" aria-hidden="true">↗</span></a></li>
   </ul>
 
   <a class="quote" href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen-quote-bandcamp-daily">
@@ -372,10 +372,10 @@
   </section>
 
   <ul class="socials">
-    <li><a href="https://www.instagram.com/hailenjackson" target="_blank" rel="noopener" aria-label="Instagram" data-goatcounter-click="hailen-instagram"><svg class="i"><use href="#i-instagram"/></svg></a></li>
-    <li><a href="https://www.tiktok.com/@hailenjackson" target="_blank" rel="noopener" aria-label="TikTok" data-goatcounter-click="hailen-tiktok"><svg class="i"><use href="#i-tiktok"/></svg></a></li>
-    <li><a href="https://bsky.app/profile/hailen.info" target="_blank" rel="noopener" aria-label="Bluesky" data-goatcounter-click="hailen-bluesky"><svg class="i"><use href="#i-bluesky"/></svg></a></li>
-    <li><a href="https://x.com/hailenjackson" target="_blank" rel="noopener" aria-label="X" data-goatcounter-click="hailen-x"><svg class="i"><use href="#i-x"/></svg></a></li>
+    <li><a href="https://www.instagram.com/hailenjackson" target="_blank" rel="noopener" aria-label="Instagram" data-goatcounter-click="hailen-instagram"><svg class="i" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/@hailenjackson" target="_blank" rel="noopener" aria-label="TikTok" data-goatcounter-click="hailen-tiktok"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+    <li><a href="https://bsky.app/profile/hailen.info" target="_blank" rel="noopener" aria-label="Bluesky" data-goatcounter-click="hailen-bluesky"><svg class="i" aria-hidden="true"><use href="#i-bluesky"/></svg></a></li>
+    <li><a href="https://x.com/hailenjackson" target="_blank" rel="noopener" aria-label="X" data-goatcounter-click="hailen-x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></a></li>
   </ul>
 
   <p class="contact">Licensing &amp; collaboration<br><a href="mailto:hailen@heartsaglow.io" data-goatcounter-click="hailen-email">hailen@heartsaglow.io</a></p>
@@ -387,17 +387,24 @@
 </main>
 
 <script>
-  // Native share sheet where there is one; otherwise copy the link. Instagram's
-  // Android webview has neither reliably, so every path fails quietly.
+  // Native share sheet, else copy, else show the link to copy by hand:
+  // Instagram's Android webview often has neither API, and a silent button
+  // reads as broken. Only an explicit cancel stops the chain.
   const btn = document.querySelector('.share')
   btn.addEventListener('click', async () => {
     const url = 'https://hailen.info'
     try {
       if (navigator.share) return await navigator.share({ title: 'Hailen Jackson', url })
+    } catch (e) {
+      if (e.name === 'AbortError') return
+    }
+    try {
       await navigator.clipboard.writeText(url)
       btn.textContent = 'Link copied'
       setTimeout(() => { btn.textContent = 'Share' }, 2000)
-    } catch {}
+    } catch {
+      prompt('Copy this link', url)
+    }
   })
 </script>
 </body>
