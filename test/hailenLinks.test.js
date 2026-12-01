@@ -134,3 +134,12 @@ test('Android and Windows visitors keep Spotify first', () => {
     assert.deepEqual(orderFor(ua), [], ua)
   }
 })
+
+test('the Drift series is shown together, the other records apart', () => {
+  const list = (cls) => page.match(new RegExp(`<ul class="${cls}\\b[^"]*">([\\s\\S]*?)</ul>`))?.[1] ?? ''
+  const drift = musicReleases.filter(r => /^Drift\b/.test(r.title))
+  const other = musicReleases.filter(r => !/^Drift\b/.test(r.title))
+  assert.equal(drift.length, 6)
+  for (const r of drift) assert.ok(list('drift').includes(`href="${r.url}"`), `${r.title} not in the Drift grid`)
+  for (const r of other) assert.ok(list('others').includes(`href="${r.url}"`), `${r.title} not in Other records`)
+})

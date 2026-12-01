@@ -51,7 +51,7 @@
     margin: 0;
     min-height: 100svh;
     display: grid;
-    grid-template-columns: minmax(0, 1fr); /* else the strip's width widens the page */
+    grid-template-columns: minmax(0, 1fr); /* else a wide child widens the page */
     align-items: center; /* tall desktop screens: sit mid-field, not top-heavy */
     background: var(--void);
     color: var(--text);
@@ -60,7 +60,7 @@
     overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
   /* The ground: a Turrell field in three gradients, breathing slowly. */
   .field, .grain { position: fixed; inset: 0; pointer-events: none; z-index: -1; }
@@ -221,7 +221,7 @@
   .quote figcaption { margin-top: 10px; font: 400 11px/1.6 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
   .quote figcaption span { color: var(--peach); }
 
-  /* Discography strip */
+  /* Section labels */
   .section-label {
     display: flex;
     justify-content: space-between;
@@ -234,26 +234,18 @@
     text-transform: uppercase;
     color: var(--faint);
   }
-  .strip {
-    list-style: none;
-    display: flex;
-    gap: 12px;
-    margin: 0 -20px 32px;
-    padding: 4px 20px 8px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 20px;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent);
-            mask: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent);
-  }
-  .strip::-webkit-scrollbar { display: none; }
-  .strip li { flex: none; width: 112px; scroll-snap-align: start; }
-  .strip a { display: block; }
-  .strip .cover { width: 112px; height: 112px; border-radius: 8px; transition: transform 0.3s var(--ease); }
-  .strip .t { display: block; margin-top: 8px; font-size: 13px; line-height: 1.3; color: var(--dim); }
-  .strip .y { display: block; font: 400 11px/1.6 var(--mono); color: var(--faint); }
+  /* Discography: the Drift series as one body of work, the rest beside it. */
+  .disco { margin: 0 0 32px; }
+  .grid { list-style: none; display: grid; margin: 0; padding: 0; }
+  .drift { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; margin-bottom: 28px; }
+  .others { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; }
+  .grid a { display: block; border-radius: 8px; }
+  .grid .cover { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; transition: transform 0.3s var(--ease); }
+  .grid .t { display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; font-size: 13px; line-height: 1.3; color: var(--text); }
+  .grid .y { font: 400 11px/1.3 var(--mono); color: var(--faint); padding-top: 1px; }
+  .grid .n { display: block; margin-top: 3px; font: 400 11px/1.4 var(--mono); color: var(--coral); }
+  .others .t { display: block; font-size: 11px; color: var(--dim); }
+  .others .y { display: block; }
 
   /* Socials */
   .socials { list-style: none; display: flex; justify-content: center; gap: 12px; margin: 0 0 28px; padding: 0; }
@@ -295,7 +287,7 @@
     .btn:hover { border-color: rgba(255, 168, 120, 0.5); background-color: rgba(40, 24, 30, 0.6); transform: translateY(-1px); }
     .release:hover { border-color: rgba(232, 130, 106, 0.6); }
     .release:hover .go span { transform: translateX(4px); }
-    .strip a:hover .cover { transform: translateY(-3px); }
+    .grid a:hover .cover { transform: translateY(-3px); }
     .socials a:hover { color: var(--peach); border-color: rgba(255, 168, 120, 0.5); transform: translateY(-2px); }
     .share:hover { border-color: rgba(255, 255, 255, 0.35); }
   }
@@ -331,7 +323,7 @@
     <h1>Hailen Jackson</h1>
     <p class="tagline">Musician &amp; developer. Every record is free to download.</p>
     <p class="credits">
-      <span class="by">Featured by</span> <b><a href="https://www.bbc.co.uk/programmes/m0005v2t" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-bbc">BBC Radio</a></b> <span class="dot">·</span> <b><a href="https://open.spotify.com/playlist/2aJk7OYPPeRbXTsCmCzzhT" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-nme">NME</a></b> <span class="dot">·</span> <b>Spotify’s Ambiente</b> <span class="dot">·</span> <b><a href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-bandcamp-daily">Bandcamp Daily</a></b>
+      <span class="by">Featured by</span> <b><a href="https://www.bbc.co.uk/programmes/m0005v2t" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-bbc">BBC Radio</a><span class="dot"> ·</span></b> <b><a href="https://open.spotify.com/playlist/2aJk7OYPPeRbXTsCmCzzhT" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-nme">NME</a><span class="dot"> ·</span></b> <b>Spotify’s Ambiente<span class="dot"> ·</span></b> <b><a href="https://daily.bandcamp.com/features/hailen-jackson-drift-interview" target="_blank" rel="noopener" data-goatcounter-click="hailen/credits-bandcamp-daily">Bandcamp Daily</a></b>
     </p>
   </header>
 
@@ -340,7 +332,7 @@
     <div>
       <span class="eyebrow">Latest · 2024</span>
       <h2>Drift 6</h2>
-      <p>Drift is an ongoing ambient series. Drift 4 was played by houseplants; Drift 6 by human biofeedback.</p>
+      <p>The newest record in the Drift series, an ongoing run of ambient albums. This one was made from human biofeedback.</p>
       <span class="go">Listen on Bandcamp <span>→</span></span>
     </div>
   </a>
@@ -365,19 +357,22 @@
     </figure>
   </a>
 
-  <section aria-labelledby="disco">
-    <h2 class="section-label" id="disco"><span>Discography</span><span>10 records · all free</span></h2>
-    <ul class="strip">
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-6"><span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 6</span><span class="y">2024</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-5" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-5"><span class="cover"><img src="https://f4.bcbits.com/img/a3423859940_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 5</span><span class="y">2022</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/coda" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-coda"><span class="cover"><img src="https://f4.bcbits.com/img/a3405404133_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Coda</span><span class="y">2021</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/the-secrets-we-keep" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-the-secrets-we-keep"><span class="cover"><img src="https://f4.bcbits.com/img/a4145378259_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">The Secrets We Keep</span><span class="y">2021</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-4" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-4"><span class="cover"><img src="https://f4.bcbits.com/img/a0800919021_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 4</span><span class="y">2021</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-3" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-3"><span class="cover"><img src="https://f4.bcbits.com/img/a3086208354_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 3</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/exalt" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-exalt"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/8c50685cac476b2fdd1452aa250d662f4e8b9da2-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Exalt</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift-2" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-2"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/759c25142f4961610d1ed17a32b0973e6c2273bd-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift 2</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/drift" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift"><span class="cover"><img src="https://f4.bcbits.com/img/a3393213433_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Drift</span><span class="y">2020</span></a></li>
-      <li><a href="https://hailenjackson.bandcamp.com/album/rebuild" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-rebuild"><span class="cover"><img src="https://f4.bcbits.com/img/a1518516741_2.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span><span class="t">Rebuild</span><span class="y">2019</span></a></li>
+  <section class="disco" aria-labelledby="disco">
+    <h2 class="section-label" id="disco"><span>The Drift series</span><span>2020–2024</span></h2>
+    <ul class="drift grid">
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-6" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-6"><span class="cover"><img src="https://f4.bcbits.com/img/a3819146014_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Drift 6<span class="y">2024</span></span><span class="n">human biofeedback</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-5" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-5"><span class="cover"><img src="https://f4.bcbits.com/img/a3423859940_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Drift 5<span class="y">2022</span></span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-4" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-4"><span class="cover"><img src="https://f4.bcbits.com/img/a0800919021_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Drift 4<span class="y">2021</span></span><span class="n">houseplants</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-3" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-3"><span class="cover"><img src="https://f4.bcbits.com/img/a3086208354_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Drift 3<span class="y">2020</span></span><span class="n">Octatrack</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift-2" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift-2"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/759c25142f4961610d1ed17a32b0973e6c2273bd-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Drift 2<span class="y">2020</span></span><span class="n">OP-1</span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/drift" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-drift"><span class="cover"><img src="https://f4.bcbits.com/img/a3393213433_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Drift<span class="y">2020</span></span><span class="n">Deluge</span></a></li>
+    </ul>
+    <h2 class="section-label"><span>Other records</span><span>all free</span></h2>
+    <ul class="others grid">
+      <li><a href="https://hailenjackson.bandcamp.com/album/coda" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-coda"><span class="cover"><img src="https://f4.bcbits.com/img/a3405404133_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Coda<span class="y">2021</span></span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/the-secrets-we-keep" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-the-secrets-we-keep"><span class="cover"><img src="https://f4.bcbits.com/img/a4145378259_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">The Secrets We Keep<span class="y">2021</span></span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/exalt" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-exalt"><span class="cover"><img src="https://cdn.sanity.io/images/lmi10j91/production/8c50685cac476b2fdd1452aa250d662f4e8b9da2-1200x1200.jpg?w=320&amp;h=320&amp;fm=jpg&amp;q=80" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Exalt<span class="y">2020</span></span></a></li>
+      <li><a href="https://hailenjackson.bandcamp.com/album/rebuild" target="_blank" rel="noopener" data-goatcounter-click="hailen/album-rebuild"><span class="cover"><img src="https://f4.bcbits.com/img/a1518516741_2.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="t">Rebuild<span class="y">2019</span></span></a></li>
     </ul>
   </section>
 
